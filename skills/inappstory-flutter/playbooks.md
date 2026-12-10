@@ -58,10 +58,12 @@ All go through the `InAppStoryManager.instance` singleton:
 - Android navigation bar color (0.11.0+):
   `AppearanceManager.instance.setNavBarColor(Colors.black, darkColor: Colors.black)`.
 
-## Add banners (carousel & grid)
+## Add banners (carousel, vertical list & grid)
 
 - **Carousel:** `BannerPlace(placeId:, height:, placeDecoration: BannerPlaceDecoration(...), onBannerScroll: (i){…})`.
-- **Grid (0.11.0+):** `BannerGrid(placeId:, height:, gridDecoration: BannerGridDecoration(horizontalGap: 8, verticalGap: 8, cornerRadius: 16), onBannerPlaceLoaded: (size, widgetHeight){…})` — 2-column non-scrolling grid layout. Resize dynamically using the calculated `widgetHeight` or wrap in a scroll view.
+- **Vertical list (0.11.1+):** `BannerList(placeId:, height:, listDecoration: BannerListDecoration(...))` — scrolling viewport; set its height or constrain it through the parent.
+- **Grid (0.11.0+):** `BannerGrid(placeId:, height:, columns: 3, gridDecoration: BannerGridDecoration(horizontalGap: 8, verticalGap: 8, cornerRadius: 16), onBannerPlaceLoaded: (size, widgetHeight){…})`. `columns` is available since 0.11.1 and defaults to two. The grid does not scroll internally; resize dynamically using `widgetHeight` or place it inside a scroll view.
+- Do not wrap `BannerPlace` or `BannerGrid` in `Padding` (or similar): it can crop banners.
 - Note: `BannerDecoration` and `BannerPlace.bannerDecoration` are deprecated in 0.11.0 (ignored). Use `AppearanceManager.instance.setBannersPlaceholder(...)`.
   → [banners](https://docs.inappstory.com/sdk-guides/flutter/banners)
 

@@ -1,6 +1,6 @@
 # React Native IAS — task playbooks
 
-Recipes across pages. Package `@inappstory/react-native-sdk` (0.x). Verify the
+Recipes across pages. Package `@inappstory/react-native-sdk` (1.x). Verify the
 version in `package.json`; read [pitfalls](pitfalls.md) — native host setup is the
 usual failure point.
 
@@ -30,12 +30,21 @@ verify it runs (see **Verify a first integration** in SKILL.md).
   (stories, onboarding, IAM).
 - In-App Messaging — needs the `InAppStoryActivity` + manifest back-button setup.
   → [in-app-messaging](https://docs.inappstory.com/sdk-guides/react-native/in-app-messaging)
+- Targeted single requests: `showStoryWithTargeting(id, tags?, signal?, appearanceManager?)`
+  and `showIAMByIdWithTargeting(id, onlyPreloaded?, tags?, signal?)` (1.2.0+).
+  Existing `showStory` / `showIAMById` calls do not apply targeting. Per-request
+  tags override current tags only for that request.
+  → [story-manager](https://docs.inappstory.com/sdk-guides/react-native/story-manager)
+- Customize reader, IAM, and banner loading colors with
+  `appearanceManager.setLoadingPlaceholders(...)` (1.2.0+).
+  → [appearance](https://docs.inappstory.com/sdk-guides/react-native/appearance)
 - Games → [games](https://docs.inappstory.com/sdk-guides/react-native/games),
   Goods / product cart → [goods](https://docs.inappstory.com/sdk-guides/react-native/goods)
 - Banners → [banners](https://docs.inappstory.com/sdk-guides/react-native/banners),
   Call To Action → [call-to-action](https://docs.inappstory.com/sdk-guides/react-native/call-to-action)
 - Product cart → configure the product-cart handlers on the manager; handlers
-  may be synchronous or async and return the result expected by the story.
+  may be synchronous or async and return the result expected by the story. In 1.2.1+,
+  non-empty `Error.message` and rejected string messages are passed to the cart UI.
   → [product-cart](https://docs.inappstory.com/sdk-guides/react-native/product-cart),
   [story-manager](https://docs.inappstory.com/sdk-guides/react-native/story-manager)
 

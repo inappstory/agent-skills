@@ -1,6 +1,6 @@
 # React IAS — task playbooks
 
-Recipes across pages. Package `@inappstory/react-sdk`. Verify the version in
+Recipes across pages. Package `@inappstory/react-sdk` (1.17.x). Verify the version in
 `package.json`; read [pitfalls](pitfalls.md) alongside.
 
 Before any recipe, run the **Intake** (SKILL.md): clarify an underspecified
@@ -27,6 +27,17 @@ verify it runs (see **Verify a first integration** in SKILL.md).
    [story-view](https://docs.inappstory.com/sdk-guides/react-sdk/story-view)
 
 ## Feature entry points
+
+- SDK 1.17.0 adds banner grid layout; its default slider does not work in grid mode.
+- `storyLinkClickHandler` is deprecated from 1.17.0; use
+  `storyManager.callToActionHandler` for links across stories, games, IAM, and
+  banners. For a button inside a story widget, use the `w-link` widget event.
+- SDK 1.17.1 adds IAM aliases, a banner hide button, rate-us completion that can
+  close by timer, and product availability / variant-filter controls. Fetch the
+  relevant live page for exact behavior and API.
+  → [banners](https://docs.inappstory.com/sdk-guides/react-sdk/banners),
+  [link-handling](https://docs.inappstory.com/sdk-guides/react-sdk/link-handling),
+  [in-app-messaging](https://docs.inappstory.com/sdk-guides/react-sdk/in-app-messaging)
 
 - Onboarding → [onboardings](https://docs.inappstory.com/sdk-guides/react-sdk/onboardings)
 - Single story: `showStory(id, { targeting: true, signal })` / `showStoryOnce(id, { targeting: true, signal })` —

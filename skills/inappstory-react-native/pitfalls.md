@@ -1,7 +1,7 @@
 # React Native IAS — pitfalls & version traps
 
 Distilled from get-started / migrations. Package
-`@inappstory/react-native-sdk` (0.x). Check the version in `package.json` and fetch
+`@inappstory/react-native-sdk` (1.x). Check the version in `package.json` and fetch
 [migrations](https://docs.inappstory.com/sdk-guides/react-native/migrations) for deltas.
 
 ## Native setup is mandatory — the JS package alone won't run
@@ -28,7 +28,18 @@ Distilled from get-started / migrations. Package
 - Runtime setters can trigger a `reinit`; don't treat them as local-only state
   changes.
 - Product-cart handlers may be synchronous or async. If a handler throws, the SDK
-  logs the error and resolves the result as `null`.
+  logs the error. Since 1.2.1, non-empty `Error.message` and rejected string
+  messages are passed to the cart failure UI; errors without text use the generic
+  failure. A `null` result is distinct from a populated cart response.
+- **Targeting by ID (1.2.0+):** use `showStoryWithTargeting` or
+  `showIAMByIdWithTargeting`; existing direct-by-ID methods do not evaluate
+  targeting. Omitted tags use current SDK tags, `[]` sends no tags, and supplied
+  tags override current tags for that request only.
+- **Banner layouts (1.2.0+):** use `BannerGrid` for a non-scrolling grid and
+  `BannerList` for a vertically scrolling viewport. `BannerGrid.columnCount`
+  defaults to 2; `BannerList` exposes `pause()` / `resume()` for autoplay.
+- **Loading placeholders (1.2.0+):** `AppearanceManager.setLoadingPlaceholders`
+  customizes story reader, IAM, and banner loading colors.
 - **Close active readers (1.1.0+):** `storyManager.closeReaders()` programmatically closes
   active story, onboarding, and IAM readers.
 - **Dynamic statistics (1.1.0+):** `storyManager.setSendStatistics(enabled)` toggles analytics

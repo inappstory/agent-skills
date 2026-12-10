@@ -1,7 +1,7 @@
 # Android IAS — task playbooks
 
 End-to-end recipes that span several doc pages. Each step lists the **exact call**
-and the page to fetch for detail. Version notes reflect ~1.25.x — verify against
+and the page to fetch for detail. Version notes reflect ~1.26.x — verify against
 the app's actual SDK version. Always read [pitfalls](pitfalls.md) alongside.
 
 Before any recipe, run the **Intake** (SKILL.md): clarify an underspecified
@@ -86,6 +86,16 @@ verify it runs (see **Verify a first integration** in SKILL.md).
 - **BannerGrid (1.26.0+)**: non-scrollable vertical grid. Set place: `bannerGrid.setPlaceId("...")`.
   Control lifecycle: `pauseBanners()` / `resumeBanners()`.
   → [banners](https://docs.inappstory.com/sdk-guides/android/banners)
+
+## Input dialogs in content
+
+SDK 1.26.0+ supports input dialogs inside in-app messages, banners, and games.
+Configure their appearance through `AppearanceManager`; fetch the appearance and
+content-specific pages for the current signatures.
+→ [appearance](https://docs.inappstory.com/sdk-guides/android/appearance),
+[in-app-messaging](https://docs.inappstory.com/sdk-guides/android/in-app-messaging),
+[banners](https://docs.inappstory.com/sdk-guides/android/banners),
+[games](https://docs.inappstory.com/sdk-guides/android/games)
 
 ## Reference integration (official example)
 

@@ -6,6 +6,21 @@ and each release is tagged `vX.Y.Z` (cut with `scripts/release`).
 
 ## [Unreleased]
 
+## [0.4.3]
+
+- Refresh the skill judgment layers against the latest SDK documentation:
+  - **Android (1.26.0)**: document appearance configuration for input dialogs in
+    in-app messages, banners, and games.
+  - **iOS (1.29.10)**: document configurable column counts for `.tilesList` banners.
+  - **Flutter (0.11.1–0.11.4)**: add `BannerList`, configurable `BannerGrid`
+    columns, and the updated cart callback error behavior.
+  - **React Native (1.2.0–1.2.1)**: add banner list/grid, request-specific
+    targeting, loading placeholders, and cart error-message handling.
+  - **React (1.17.0–1.17.1) / JavaScript (3.16.0–3.16.1)**: document banner
+    grids and dismissal, the `callToActionHandler` migration, and new IAM and
+    product controls.
+  - Update `sync-docs.state` baseline.
+
 ## [0.4.2]
 
 - Sync the Flutter skill index and judgment layer with Flutter SDK 0.11.0 docs:

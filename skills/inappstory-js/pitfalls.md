@@ -29,6 +29,12 @@ Subscribe with `inAppStoryManager.on(eventName, payload => …)`. Names include
 `favoriteStory`, `shareStory`, `feedLoad`, `feedImpression`, etc. There's no
 NotificationCenter/delegate here — it's all `.on(...)`.
 
+- **Banner dismissal (3.16.1):** `hideBanner` fires when a user dismisses a
+  banner; that banner is also hidden in other places for the current user session.
+- **Link handling (3.16.0+):** `storyLinkClickHandler` is deprecated. Use
+  `callToActionHandler` for navigation from stories, games, IAM, and banners;
+  widget buttons inside stories use `w-link` on `widgetEvent`.
+
 ## Config flags with version gates
 
 Match the app's version — several fields are gated:

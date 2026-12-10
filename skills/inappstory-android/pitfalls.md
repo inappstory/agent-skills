@@ -52,6 +52,9 @@ exact deltas between that version and the latest.
   list) and `BannerGrid` (vertical grid) widgets. Use `setPlaceId("...")` in code.
   Control lifecycle via `pauseBanners()` / `resumeBanners()`. Customize via
   `AppearanceManager().csBannerListInterface(...)` / `csBannerGridInterface(...)`.
+- **Input dialogs (1.26.0+):** IAM, banners, and games can show input dialogs.
+  Their fonts and appearance are configured through `AppearanceManager`; fetch the
+  current appearance guide rather than assuming reader-only styling applies.
 - **`AppearanceManager` is set via setter only since 1.21.0** (not as a property).
   Global: `AppearanceManager.setCommonInstance(am)` (the old `setInstance` is
   deprecated since 1.6). Per-list: `storiesList.setAppearanceManager(am)`.

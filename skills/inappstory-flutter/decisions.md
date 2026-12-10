@@ -27,10 +27,11 @@ back-button handling.
 - `getStoriesWidgets()` / `getFavoritesStoriesWidgets()` — deprecated, being
   removed. Don't add new code on them.
 
-## Banners: Carousel (`BannerPlace`) vs Grid (`BannerGrid`)
+## Banners: Carousel (`BannerPlace`), List (`BannerList`) or Grid (`BannerGrid`)
 
 - **`BannerPlace`**: horizontal scrolling carousel with `BannerPlaceDecoration` (`bannerOffset`, `bannersGap`, `cornerRadius`, `loop`).
-- **`BannerGrid` (0.11.0+)**: two-column non-scrolling grid layout with `BannerGridDecoration` (`horizontalGap`, `verticalGap`, `cornerRadius`). Calculates full height and reports via `onBannerPlaceLoaded(size, widgetHeight)` — dynamically resize its container or wrap in a scroll view.
+- **`BannerList` (0.11.1+)**: vertically scrolling banner viewport; provide a height or constrain it through the parent.
+- **`BannerGrid` (0.11.0+)**: non-scrolling grid with `BannerGridDecoration` (`horizontalGap`, `verticalGap`, `cornerRadius`). From 0.11.1, set `columns` (default 2). It calculates full height and reports via `onBannerPlaceLoaded(size, widgetHeight)` — dynamically resize its container or wrap in a scroll view.
 
 ## Loading placeholders — global vs widget
 

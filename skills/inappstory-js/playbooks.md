@@ -1,6 +1,6 @@
 # JS SDK IAS — task playbooks
 
-Recipes across pages. Package `@inappstory/js-sdk` (3.x). Verify the version
+Recipes across pages. Package `@inappstory/js-sdk` (3.16.x). Verify the version
 (`package.json` or CDN URL); read [pitfalls](pitfalls.md) alongside.
 
 Before any recipe, run the **Intake** (SKILL.md): clarify an underspecified
@@ -38,6 +38,18 @@ Same, but load `IAS.js`, run inside `DOMContentLoaded`, and use
 ```
 → [events](https://docs.inappstory.com/sdk-guides/js-sdk/events)
 
+## Banners (3.16.x)
+
+- SDK 3.16.0 adds a grid layout; the default slider does not work in grid mode.
+- SDK 3.16.1 adds a banner hide button. Listen for `hideBanner` on the banner
+  place when dismissal needs app-side handling; dismissal also hides that banner
+  in other places for the current user session.
+- `storyLinkClickHandler` is deprecated from 3.16.0; use
+  `inAppStoryManager.callToActionHandler` for links across stories, games, IAM,
+  and banners. For a button inside a story widget, use the `w-link` widget event.
+→ [banners](https://docs.inappstory.com/sdk-guides/js-sdk/banners),
+[link-handling](https://docs.inappstory.com/sdk-guides/js-sdk/link-handling)
+
 ## Feature entry points
 
 - Onboarding → [onboardings](https://docs.inappstory.com/sdk-guides/js-sdk/onboardings)
@@ -50,6 +62,11 @@ Same, but load `IAS.js`, run inside `DOMContentLoaded`, and use
   → [in-app-messaging](https://docs.inappstory.com/sdk-guides/js-sdk/in-app-messaging)
 - Events & extra fields: `extraFields` attribute is provided on Stories, IAM, and Banners payloads.
   → [events](https://docs.inappstory.com/sdk-guides/js-sdk/events)
+- SDK 3.16.1 also adds IAM aliases, rate-us completion that can close by timer,
+  and product availability / variant-filter controls. Fetch the relevant live page
+  for exact behavior and API.
+  → [in-app-messaging](https://docs.inappstory.com/sdk-guides/js-sdk/in-app-messaging),
+  [widget-goods](https://docs.inappstory.com/sdk-guides/js-sdk/widget-goods)
 - Stack feed → [stack-feed](https://docs.inappstory.com/sdk-guides/js-sdk/stack-feed),
   Goods → [widget-goods](https://docs.inappstory.com/sdk-guides/js-sdk/widget-goods),
   Games → [games](https://docs.inappstory.com/sdk-guides/js-sdk/games)

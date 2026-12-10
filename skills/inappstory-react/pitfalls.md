@@ -22,6 +22,13 @@ Subscribe **either** via `<IASContainer>` props that start with `on…`
 (`onClickOnStory`, …) **or** via a `storyManager` instance — not by guessing global
 listeners. Same set of events as the JS SDK.
 
+- **Link handling (1.17.0+):** `storyLinkClickHandler` is deprecated; use
+  `callToActionHandler` for navigation from stories, games, IAM, and banners.
+  Buttons inside story widgets still use `w-link` on `widgetEvent`.
+- **Banner dismissal (1.17.1):** prefer `<IasBannerCarousel onHideBanner={...}>`
+  to observe user dismissal; it also hides the same banner in other places for the
+  current user session.
+
 ## Config flags with version gates
 
 From the config table — several fields are version-gated, so match the app's version:

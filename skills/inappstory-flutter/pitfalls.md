@@ -77,3 +77,11 @@ The Dart package alone is **not enough** — you must touch the native Android h
 - **`ProductCartOffer`**: `description` field was renamed to `offerDescription`.
 - **`GoodsItemDataDto`**: `description` field in `goodsItemSelected` callback was renamed to `productDescription` (superseded by `GoodsItemData.description` in 0.11.0).
 - **`extraFields`**: `Map<String, String>? extraFields` is now available on `StoryData`, `InAppMessageData`, and `BannerData`.
+
+## Updates in 0.11.1–0.11.4
+
+- **Banners (0.11.1+):** `BannerList` adds a vertically scrolling viewport, and
+  `BannerGrid.columns` can change the default two-column layout.
+- **Cart callbacks (0.11.4):** cart update callbacks return detailed error
+  messages. Fetch the current callback documentation before depending on exact
+  error types or fallback behavior.

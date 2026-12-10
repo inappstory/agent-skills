@@ -84,6 +84,9 @@ userID limit and max 100 tags limit) **before** re-creating lists; readers refre
 - UIKit: `BannerView(frame:)` (carousel), `.verticalList` (internal scrolling), or
   `.tilesList` (two-column grid). Lifecycle: `pause()` / `resume()`.
 - SwiftUI: `BannerCarouselView` or vertical/grid variants with `pause` / `resume` controls.
+- On SDK 1.29.10+, `.tilesList` can use a custom column count:
+  `IASBannersAppearance(layoutType: .tilesList, columnCount: 3)`. Omit
+  `columnCount` to keep the default two columns.
 → [banners](https://docs.inappstory.com/sdk-guides/ios/banners)
 
 ## Reference integration (official example)

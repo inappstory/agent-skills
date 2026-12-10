@@ -88,6 +88,9 @@ If you see `InAppStoryDelegate` in a modern project, it won't compile on ≥1.23
 - **Banner layouts & lifecycle (1.29.9):** `.verticalList` (internal scroll) and
   `.tilesList` (2-column grid, external scroll) layouts added with `pause()` and `resume()`
   controls in UIKit and SwiftUI.
+- **Tile columns (1.29.10):** `.tilesList` accepts `columnCount` in
+  `IASBannersAppearance`; omitted means two columns, and the setting does not affect
+  other banner layouts.
 - **Input fields (1.29.9):** IAM, banners, and games support text, email, and telephone
   inputs with optional custom `InputPresenter`.
 - **Lottie bridge (0.2.1):** `IASLottie` requires `airbnb/lottie-ios` >= 4.6.1.
