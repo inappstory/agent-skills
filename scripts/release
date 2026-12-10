@@ -32,7 +32,8 @@ fi
 node -e 'const f=".claude-plugin/plugin.json",fs=require("fs");const j=JSON.parse(fs.readFileSync(f));j.version=process.argv[1];fs.writeFileSync(f,JSON.stringify(j,null,2)+"\n")' "$ver"
 
 git add .claude-plugin/plugin.json
-git commit -m "release: v$ver"
+git commit -m "release: v$ver" \
+  -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
 git tag -a "v$ver" -m "v$ver"
 echo "Tagged v$ver. Publish with:"
 echo "  git push && git push origin v$ver"
