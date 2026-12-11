@@ -6,6 +6,19 @@ and each release is tagged `vX.Y.Z` (cut with `scripts/release`).
 
 ## [Unreleased]
 
+## [0.4.4]
+
+- Refresh the skill judgment layers for the latest SDK documentation:
+  - **Android (1.27.0 / 1.25.8–1.25.9)**: document banner hiding via
+    `IBannerHideCallback`, IAM aliases through the String `id` parameter, and
+    Android 16 WebView crash and debug-logging fixes.
+  - **iOS (1.29.11)**: document banner hide events and IAM aliases; update
+    CocoaPods/SPM package tags to 1.29.11.
+  - **Flutter (0.12.0)**: document Swift Package Manager-only iOS delivery,
+    IAM aliases, and `onBannerHide` callbacks for BannerPlace, BannerList, and
+    BannerGrid.
+  - Update `sync-docs.state` baseline.
+
 ## [0.4.3]
 
 - Refresh the skill judgment layers against the latest SDK documentation:

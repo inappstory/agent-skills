@@ -91,6 +91,10 @@ If you see `InAppStoryDelegate` in a modern project, it won't compile on ≥1.23
 - **Tile columns (1.29.10):** `.tilesList` accepts `columnCount` in
   `IASBannersAppearance`; omitted means two columns, and the setting does not affect
   other banner layouts.
+- **Banner hide & IAM aliases (1.29.11):** add `case .hide(let bannerData)` to
+  exhaustive `IASEvent.IASBanner` switches; when the user dismisses a banner, it
+  is removed from every placement for that user. IAM `id` parameters also accept
+  aliases; numeric strings remain message IDs.
 - **Input fields (1.29.9):** IAM, banners, and games support text, email, and telephone
   inputs with optional custom `InputPresenter`.
 - **Lottie bridge (0.2.1):** `IASLottie` requires `airbnb/lottie-ios` >= 4.6.1.

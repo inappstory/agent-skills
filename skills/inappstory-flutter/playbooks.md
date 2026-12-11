@@ -17,7 +17,9 @@ verify it runs (see **Verify a first integration** in SKILL.md).
      `manifestPlaceholders['applicationName'] = '<your Application class>'`.
    - In your `Application.onCreate()`: `InAppStoryPlugin.initSDK(this)`.
    - `MainActivity` extends `InAppStoryActivity` (not `FlutterActivity`).
-3. **iOS native:** `pod install` in `ios/` (or use Swift Package Manager with Flutter 3.24+).
+3. **iOS native:** Flutter 0.12.0+ uses Swift Package Manager only for
+   `inappstory_plugin`; CocoaPods support is removed. Flutter 3.44+ enables SPM
+   by default. Other CocoaPods plugins can still coexist.
 4. **Init (Dart, async):** `await InAppStoryPlugin().initWith('<apiKey>', '<userId>',
    locale:, cacheSize: CacheSize.medium)`.
 5. **Show the feed:** put `FeedStoriesWidget(feed: '<feedId>')` in the tree, gated
@@ -36,7 +38,8 @@ All go through the `InAppStoryManager.instance` singleton:
   → [single-story](https://docs.inappstory.com/sdk-guides/flutter/single-story)
 - In-App Messaging: `showIAMById(id)` / `showIAMByEvent(event)` / `preloadInAppMessages()`.
   In 0.11.0+, use `showIAMByIdWithTargeting(id, tags: ...)` or `showIAMByEventWithTargeting(event, tags: ...)`
-  to evaluate targeting and pass request-specific tags. Requires the `InAppStoryActivity`
+  to evaluate targeting and pass request-specific tags. In 0.12.0+, `id` accepts
+  an IAM alias; numeric strings remain message IDs. Requires the `InAppStoryActivity`
   back-button setup.
   → [in-app-messaging](https://docs.inappstory.com/sdk-guides/flutter/in-app-messaging)
 - Games: `openGame(gameId)`, `closeGame()`, and `preloadGames()` (0.11.0+;
@@ -63,6 +66,9 @@ All go through the `InAppStoryManager.instance` singleton:
 - **Carousel:** `BannerPlace(placeId:, height:, placeDecoration: BannerPlaceDecoration(...), onBannerScroll: (i){…})`.
 - **Vertical list (0.11.1+):** `BannerList(placeId:, height:, listDecoration: BannerListDecoration(...))` — scrolling viewport; set its height or constrain it through the parent.
 - **Grid (0.11.0+):** `BannerGrid(placeId:, height:, columns: 3, gridDecoration: BannerGridDecoration(horizontalGap: 8, verticalGap: 8, cornerRadius: 16), onBannerPlaceLoaded: (size, widgetHeight){…})`. `columns` is available since 0.11.1 and defaults to two. The grid does not scroll internally; resize dynamically using `widgetHeight` or place it inside a scroll view.
+- **Dismissed-banner callback (0.12.0+):** pass `onBannerHide: (bannerData) { … }`
+  to `BannerPlace`, `BannerList`, or `BannerGrid`; `bannerData` may be `null` if
+  the native SDK does not supply it.
 - Do not wrap `BannerPlace` or `BannerGrid` in `Padding` (or similar): it can crop banners.
 - Note: `BannerDecoration` and `BannerPlace.bannerDecoration` are deprecated in 0.11.0 (ignored). Use `AppearanceManager.instance.setBannersPlaceholder(...)`.
   → [banners](https://docs.inappstory.com/sdk-guides/flutter/banners)

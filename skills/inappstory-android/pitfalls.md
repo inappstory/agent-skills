@@ -52,6 +52,12 @@ exact deltas between that version and the latest.
   list) and `BannerGrid` (vertical grid) widgets. Use `setPlaceId("...")` in code.
   Control lifecycle via `pauseBanners()` / `resumeBanners()`. Customize via
   `AppearanceManager().csBannerListInterface(...)` / `csBannerGridInterface(...)`.
+- **Banner hiding (1.27.0+):** register `IBannerHideCallback` on the carousel,
+  list, or grid via `bannerHideCallback(...)`. A hidden banner is removed from
+  every active placement and will not return for that user in future loads.
+- **IAM alias (1.27.0+):** `InAppMessageOpenSettings.id` now accepts `String?`
+  instead of `Int?`; aliases can be passed directly, while numeric strings remain
+  message IDs.
 - **Input dialogs (1.26.0+):** IAM, banners, and games can show input dialogs.
   Their fonts and appearance are configured through `AppearanceManager`; fetch the
   current appearance guide rather than assuming reader-only styling applies.
@@ -80,3 +86,4 @@ full context, but the common ones:
 - 1.23: `showOnboardingStories`/`showStory`/`showStoryOnce`/`showInAppMessage` now return a `CancellationToken`.
 - 1.21: `GameStoryData`→`ContentData`; `clearCachedList`→`clearCachedListBy{Id,Feed,IdAndFeed}`; `tags` removed from `StoryData`.
 - 1.26: `AppearanceManager?` is nullable in `showStory`/`showStoryOnce`; single requests by ID support targeting (`showStoryWithTargeting`, `showStoryOnceWithTargeting`, `InAppMessageOpenSettings.useTargeting()`); tags limit changed to max 100 tags; Compose dep is `v1.1.26.0`.
+- 1.27: hide banners via `IBannerHideCallback`; show IAM by alias by passing `String?` to `InAppMessageOpenSettings.id`.

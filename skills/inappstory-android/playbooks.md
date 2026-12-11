@@ -53,6 +53,8 @@ verify it runs (see **Verify a first integration** in SKILL.md).
 2. `showInAppMessage(...)` — **the method signature changed in 1.24.2** (new version
    takes a presentation container) and `ShowInAppMessageSlideCallback` changed in
    1.24. On 1.26.0+, enable targeting for ID requests via `InAppMessageOpenSettings.useTargeting()`.
+   On 1.27.0+, pass `InAppMessageOpenSettings.id(String?)`: string aliases are
+   accepted, while numeric strings are resolved as message IDs.
    Fetch the page and match the app's SDK version before writing the call.
    → [in-app-messaging](https://docs.inappstory.com/sdk-guides/android/in-app-messaging)
 
@@ -85,6 +87,10 @@ verify it runs (see **Verify a first integration** in SKILL.md).
   Control lifecycle: `pauseBanners()` / `resumeBanners()`.
 - **BannerGrid (1.26.0+)**: non-scrollable vertical grid. Set place: `bannerGrid.setPlaceId("...")`.
   Control lifecycle: `pauseBanners()` / `resumeBanners()`.
+- **Banner hide (1.27.0+)**: register `IBannerHideCallback` through
+  `bannerCarousel.bannerHideCallback(...)`, `bannerList.bannerHideCallback(...)`,
+  or `bannerGrid.bannerHideCallback(...)`. Hiding a banner removes it from all
+  active widgets and future loads for the current user.
   → [banners](https://docs.inappstory.com/sdk-guides/android/banners)
 
 ## Input dialogs in content

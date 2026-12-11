@@ -56,6 +56,8 @@ verify it runs (see **Verify a first integration** in SKILL.md).
 2. Show: `showInAppMessageWith(id:targetView:onlyPreloaded:completion:)` or
    `showInAppMessageWith(event:targetView:onlyPreloaded:tags:completion:)`.
    - On 1.29.9+, use `showInAppMessageWithTargeting(...)` to filter by targeting.
+   - On 1.29.11+, `id` accepts an alias; letters identify aliases, while numeric
+     strings remain message IDs.
    SwiftUI: register a container with `.inAppMessageContainer()` and show via
    `showIAMWith(id:inContainer:...)`.
    → [in-app-messaging-v2](https://docs.inappstory.com/sdk-guides/ios/in-app-messaging-v2),
@@ -87,6 +89,8 @@ userID limit and max 100 tags limit) **before** re-creating lists; readers refre
 - On SDK 1.29.10+, `.tilesList` can use a custom column count:
   `IASBannersAppearance(layoutType: .tilesList, columnCount: 3)`. Omit
   `columnCount` to keep the default two columns.
+- On SDK 1.29.11+, subscribe to `IASEvent.IASBanner.hide(bannerData:)` so you
+  can handle removal of a dismissed banner from every placement for that user.
 → [banners](https://docs.inappstory.com/sdk-guides/ios/banners)
 
 ## Reference integration (official example)

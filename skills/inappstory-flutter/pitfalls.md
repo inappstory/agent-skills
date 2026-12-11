@@ -16,7 +16,9 @@ The Dart package alone is **not enough** — you must touch the native Android h
   reader won't close. (History: `FlutterActivity` → `FlutterFragmentActivity` for
   IAM in 0.3 → `InAppStoryActivity` in 0.7.1.)
 - **Android** `minSdkVersion = 23`, compile/target 34.
-- **iOS**: run `pod install` (or `--repo-update`) in the `ios/` folder, or use Swift Package Manager (SPM, supported natively in Flutter 3.24+).
+- **iOS**: plugin 0.12.0+ uses Swift Package Manager only; CocoaPods support is
+  removed. Flutter 3.44+ enables SPM by default. Do not remove CocoaPods integration
+  wholesale if another dependency in the app still uses it.
 
 ## Init is async — await it
 
@@ -52,7 +54,9 @@ The Dart package alone is **not enough** — you must touch the native Android h
 - **Goods callback (0.11.0):** `IASGoodItemSelectedCallback` receives `GoodsItemData item`
   where the description property is `item.description` (reverting the 0.10.0 `productDescription` rename).
 - **Banner events**: the `IASBannerPlaceCallback` mixin was **removed in 0.7.6** —
-  listen via callbacks on the `BannerPlace` / `BannerGrid` widget itself (`onBannerScroll`, `onBannerPlaceLoaded`).
+  listen via callbacks on `BannerPlace`, `BannerList`, or `BannerGrid`
+  (`onBannerScroll`, `onBannerPlaceLoaded`, `onBannerHide`). In 0.12.0,
+  `onBannerHide` may receive `null` banner data.
 
 ## Tags replace versus mutate
 
@@ -60,6 +64,16 @@ The Dart package alone is **not enough** — you must touch the native Android h
 - Invalid tags are ignored by `addTags` and `removeTags`.
 - **Validation limit (0.10.0+):** max 100 tags (previous 3999-byte limit was replaced). Allowed characters: letters, digits, `_`, `-`.
 - **Targeting tags override (0.11.0+):** `showStoryWithTargeting(id, tags: [...])`, `showIAMByIdWithTargeting(id, tags: [...])`, and `showIAMByEventWithTargeting(event, tags: [...])` accept request-specific tags that override active tags for that single evaluation without modifying global SDK tags.
+
+## Migrating to 0.12.0 (SPM, IAM aliases & banner hide)
+
+- **iOS delivery:** the plugin no longer supports CocoaPods; use Swift Package Manager.
+  Flutter 3.44+ enables SPM by default. Do not remove CocoaPods integration if
+  unrelated dependencies still require it.
+- **IAM aliases:** `showIAMById` and `showIAMByIdWithTargeting` accept an alias
+  string. Numeric strings are still interpreted as message IDs.
+- **Banner dismissal:** `BannerPlace`, `BannerList`, and `BannerGrid` support
+  `onBannerHide(BannerData? bannerData)`. The callback can receive `null`.
 
 ## Migrating to 0.11.0 (domain models, game controls, targeting & banner grid)
 
